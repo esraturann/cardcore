@@ -22,6 +22,9 @@ public class Card {
 
     @Version
     private Long version;
+    public Card(){
+
+    }
 
     public Long getId() { return id; }
     public String getMaskedNumber() { return maskedNumber; }
