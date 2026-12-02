@@ -18,11 +18,15 @@ public class AuthorizationEventListener {
 
     @RabbitListener(queues = "transaction.authorized")
     public void onApproved(AuthorizationApprovedEvent event) {
+        if (repository.existsByEventId(event.eventId())) {
+            log.warn("Tekrar gelen mesaj atlandi: {}", event.eventId());
+            return;
+        }
         repository.save(new PaymentTransaction(
                 event.eventId(),
                 event.maskedNumber(),
                 event.amount(),
                 "BOOKED"));
-        log.info("İşlem kaydedildi: {} {}", event.maskedNumber(), event.amount());
+        log.info("Islem kaydedildi: {} {}", event.maskedNumber(), event.amount());
     }
 }
